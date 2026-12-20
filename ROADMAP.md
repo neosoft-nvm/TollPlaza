@@ -137,8 +137,8 @@
 - Publish metadata in `src/Properties/PublishConfiguration.xml` is still placeholder: changelog, ModId, thumbnail and screenshot are empty. Version is 0.1.0.
 - `gh` CLI is set up; no pull requests exist yet.
 
-## 0.1.1 hotfix (2026-12-19, on dev/next, plaza count confirmed in game)
-- **Stutter on big maps** (GitHub issue 1, reported 2026-12-17): about once a second, even paused and with no plazas, worse with tree count. Cause: TollUISystem counted plazas every 30 frames by copying every placed object (trees and props included, millions on big maps). Fix: the search now only covers objects that own road pieces (`SubNet`), as the other systems already did. Same narrowing in PlazaPersistence's load scan. Checked in game 2026-12-19 on a normal map: plaza and lane counts still right (the stutter itself only shows on huge maps, so the reporter confirms that). Not published yet.
+## 0.1.1 hotfix (published 2026-12-19, tag v0.1.1)
+- **Stutter on big maps** (GitHub issue 1, reported 2026-12-17): about once a second, even paused and with no plazas, worse with tree count. Cause: TollUISystem counted plazas every 30 frames by copying every placed object (trees and props included, millions on big maps). Fix: the search now only covers objects that own road pieces (`SubNet`), as the other systems already did. Same narrowing in PlazaPersistence's load scan. Checked in game 2026-12-19 on a normal map: plaza and lane counts still right (the stutter itself only shows on huge maps, so the reporter confirms that). Published to Paradox Mods 2026-12-19; asked the reporter on issue 1 to test.
 
 ## 2.0 plan (scope picked 2026-12-19)
 Order matters: power needs the plaza rebuilt as a building, and the new look and shorter approaches change the same geometry, so those three go together first. Plazas placed with 0.1.x will need placing again (flag them, as with the old road layouts).
