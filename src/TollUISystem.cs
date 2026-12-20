@@ -61,6 +61,8 @@ namespace TollPlaza
             m_ObjectQuery = GetEntityQuery(
                 ComponentType.ReadOnly<Game.Objects.Object>(),
                 ComponentType.ReadOnly<PrefabRef>(),
+                // Plazas own road pieces; trees and props don't, so big maps stay cheap to scan.
+                ComponentType.ReadOnly<Game.Net.SubNet>(),
                 ComponentType.Exclude<Deleted>(),
                 ComponentType.Exclude<Temp>());
 

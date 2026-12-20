@@ -137,6 +137,21 @@
 - Publish metadata in `src/Properties/PublishConfiguration.xml` is still placeholder: changelog, ModId, thumbnail and screenshot are empty. Version is 0.1.0.
 - `gh` CLI is set up; no pull requests exist yet.
 
+## 0.1.1 hotfix (2026-12-19, on dev/next, plaza count confirmed in game)
+- **Stutter on big maps** (GitHub issue 1, reported 2026-12-17): about once a second, even paused and with no plazas, worse with tree count. Cause: TollUISystem counted plazas every 30 frames by copying every placed object (trees and props included, millions on big maps). Fix: the search now only covers objects that own road pieces (`SubNet`), as the other systems already did. Same narrowing in PlazaPersistence's load scan. Checked in game 2026-12-19 on a normal map: plaza and lane counts still right (the stutter itself only shows on huge maps, so the reporter confirms that). Not published yet.
+
+## 2.0 plan (scope picked 2026-12-19)
+Order matters: power needs the plaza rebuilt as a building, and the new look and shorter approaches change the same geometry, so those three go together first. Plazas placed with 0.1.x will need placing again (flag them, as with the old road layouts).
+
+1. **Rebuild as a building, with power**: plaza becomes a building prefab so it takes a power line. No power = no tolls, with the game's no-power icon. Placement, own road, prices, panels, signs, closed lanes and toll data keep working. Research first how other mods attach roads to a building (e.g. service buildings with sub-nets).
+2. **Modern look**: new booths (slim glass/steel kiosks, LED lane signals), slimmer canopy with LED fascia, modern lane signs. Keep the classic look as an Options choice if cheap.
+3. **Shorter approaches**: today 100 m in (`ApproachLength`, 37.5 m channel) and 60 m out (`ExitLength`). Add a length choice (e.g. Short / Standard / Long) per plaza or in Options. Watch the sideways-car problem (to-do 12): shorter steps may make last-minute lane changes worse.
+4. **Bigger plazas**: 8, 10 and 12 booths (to-do 10; prices set).
+5. **Better closed booths**: flashing amber lights and an animated arrow board in the closed lane, red X on the lane signal, flashing in sync.
+6. **Toll gantries**: open-road tolling, overhead readers, no booths, no slowdown; E-Toll rates only. Placed on an existing highway.
+7. **Dynamic pricing**: rates by time of day (peak/off-peak) and/or by queue length, set in the control panel.
+8. **Dynamic booth count (beta)**: the plaza picks its booth count from the highway it is placed on (lanes in) and/or adds/closes booths with traffic. Experimental; behind an Options toggle.
+
 ## To do
 2. **Preview export broken**: tools/PreviewExport fails loading a texture source (`TextureBaker.LoadDetail`, System.Drawing "Parameter is not valid"), so preview/plaza.html still shows the old short approach.
 3. ~~6-booth plaza broken~~: fixed 2026-09-28 (built from the 5-lane highway, not the 1-lane one).

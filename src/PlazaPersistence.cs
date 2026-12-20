@@ -54,6 +54,7 @@ namespace TollPlaza
                 ComponentType.ReadOnly<Game.Objects.Transform>(),
                 ComponentType.ReadOnly<PrefabRef>(),
                 ComponentType.ReadOnly<Game.Objects.Object>(),
+                ComponentType.ReadOnly<Game.Net.SubNet>(),
                 ComponentType.Exclude<Deleted>(),
                 ComponentType.Exclude<Temp>());
             GameManager.instance.onGameSaveLoad += OnGameSave;
