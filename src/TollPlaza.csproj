@@ -6,7 +6,7 @@
     <Configurations>Debug;Release</Configurations>
     <AssemblyName>TollPlaza</AssemblyName>
     <RootNamespace>TollPlaza</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <LangVersion>9.0</LangVersion>
     <PublishConfigurationPath>Properties\PublishConfiguration.xml</PublishConfigurationPath>
   </PropertyGroup>

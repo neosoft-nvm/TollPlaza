@@ -31,8 +31,8 @@ Thanks AGAIN to the modding community for just being so awesome and a great sour
 	<Screenshot Value="../screenshots/release/03-booths.jpg" />
 	<Screenshot Value="../screenshots/release/04-interior.jpg" />
 	<Tag Value="Code Mod" />
-	<ModVersion Value="0.1.0" />
+	<ModVersion Value="0.1.1" />
 	<GameVersion Value="1.*" />
 	<Dependency Id="" />
-	<ChangeLog Value="0.1.0 - First release. Toll plazas with 2 to 6 booths and a canopy; vehicles slow down and pay a toll that goes to the city treasury. Control panel with city totals (this month, last month, all time), plaza info panel with per-plaza rates, live toll and speed signs, animated gate arms, cash and E-Toll lanes, closable booths. Options page for plaza prices and starting toll rates, with buttons to reset a city's toll data. Toll data is kept outside the save file and written crash-safe." />
+	<ChangeLog Value="0.1.1 - Fixed stutter on large maps (for example big MapExt maps with millions of trees). The control panel was checking every object on the map, trees included, to count plazas. It now only checks objects that can be plazas. Thanks to Paulie820 for the detailed report.&#xA;&#xA;0.1.0 - First release. Toll plazas with 2 to 6 booths and a canopy; vehicles slow down and pay a toll that goes to the city treasury. Control panel with city totals (this month, last month, all time), plaza info panel with per-plaza rates, live toll and speed signs, animated gate arms, cash and E-Toll lanes, closable booths. Options page for plaza prices and starting toll rates, with buttons to reset a city's toll data. Toll data is kept outside the save file and written crash-safe." />
 </Publish>
